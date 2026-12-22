@@ -21,7 +21,9 @@ Worse, most people panic and upload their passport photos and signatures to rand
 
 ## Demo
 
-<!-- PASTE YOUR 60–90 SECOND DEMO VIDEO LINK OR EMBED HERE -->
+{% embed https://youtu.be/bZBjJkPGL9k %}
+
+*(Watch on YouTube: https://youtu.be/bZBjJkPGL9k)*
 
 Key moments shown in the video:
 - Enrolling `ssc-2026` Notice v1 with a wrong-format PNG photo, raw PNG signature, and mock ID PDF → `NOT READY`.

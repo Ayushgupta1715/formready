@@ -6,6 +6,8 @@
 
 Built for **OpenClaw Challenge: Round 2** — Track: **All I Want for Clawmas** (`#openclawchallenge`).
 
+**▶️ Watch the Demo Video:** https://youtu.be/bZBjJkPGL9k
+
 ---
 
 ## Why FormReady? (Not Another Online Photo Compressor)
