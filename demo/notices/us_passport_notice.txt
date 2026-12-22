@@ -1,0 +1,10 @@
+# US Passport / Visa Photo Renewal Guide
+Version 2026.1
+Last Date: Rolling
+
+## Photograph Requirements
+- Format: JPG or JPEG
+- File size: 50 KB to 240 KB
+- Dimensions: 2 x 2 inches
+- Resolution: 300 DPI
+- Background: Plain white background mandatory

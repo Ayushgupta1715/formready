@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Local private user vault (never commit personal documents!)
+vault/
+demo/assets/
+demo/live_notice/
+demo/demo_vault/
+demo/web_runtime/
+.DS_Store
+Thumbs.db
