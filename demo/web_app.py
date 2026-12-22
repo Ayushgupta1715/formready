@@ -782,16 +782,16 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
   .wipe-wrap {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 18px;
-    align-items: center;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
   }
   @media (max-width: 640px) { .wipe-wrap { grid-template-columns: 1fr; } }
 
   .wipe-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3.5 / 4.5;
     background: #FFFFFF;
     border: 1px solid var(--line-strong);
     border-radius: 8px;
@@ -805,7 +805,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center 35%;
     background: #FFFFFF;
     pointer-events: none;
   }
@@ -857,8 +858,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
   .spec-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
-    font-size: 12.5px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
   .spec-table th {
@@ -866,15 +868,20 @@ HTML_PAGE = r"""<!DOCTYPE html>
     font-size: 11px;
     font-weight: 700;
     color: var(--ink-3);
-    padding: 6px 8px;
+    padding: 6px 6px;
     border-bottom: 1px solid var(--line);
   }
+  .spec-table th:first-child { width: 26%; }
+  .spec-table th:nth-child(2), .spec-table th:nth-child(3) { width: 37%; }
   .spec-table td {
-    padding: 8px;
+    padding: 7px 6px;
     border-bottom: 1px solid var(--line);
     color: var(--ink-2);
+    overflow-wrap: anywhere;
+    vertical-align: top;
   }
-  .spec-table td.mono { font-family: var(--mono); color: var(--ink); font-size: 12px; }
+  .spec-table td.mono { font-family: var(--mono); color: var(--ink); font-size: 11.2px; }
+  .spec-table td.filename { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .spec-table tr:last-child td { border-bottom: none; }
 
   .sig-row {
@@ -1258,12 +1265,12 @@ function render(data) {
   const bMeta = imgs.before_meta || {};
   const aMeta = imgs.after_meta || {};
   document.getElementById('spec-tbody').innerHTML = `
-    <tr><td>File</td><td class="mono">${esc(bMeta.name || '—')}</td><td class="mono">${esc(aMeta.name || '—')}</td></tr>
+    <tr><td>File</td><td class="mono filename" title="${esc(bMeta.name || '')}">${esc(bMeta.name || '—')}</td><td class="mono filename" title="${esc(aMeta.name || '')}">${esc(aMeta.name || '—')}</td></tr>
     <tr><td>Size</td><td class="mono">${bMeta.kb != null ? bMeta.kb + ' KB' : '—'}</td><td class="mono">${aMeta.kb != null ? aMeta.kb + ' KB' : '—'}</td></tr>
     <tr><td>Format</td><td class="mono">${esc(bMeta.format || pm.format || '—')}</td><td class="mono">${esc(aMeta.format || '—')}</td></tr>
-    <tr><td>Dimensions</td><td class="mono">${bMeta.width_px ? bMeta.width_px + '×' + bMeta.height_px : '—'}</td><td class="mono">${aMeta.width_px ? aMeta.width_px + '×' + aMeta.height_px : '—'}</td></tr>
+    <tr><td>Dims</td><td class="mono">${bMeta.width_px ? bMeta.width_px + '×' + bMeta.height_px : '—'}</td><td class="mono">${aMeta.width_px ? aMeta.width_px + '×' + aMeta.height_px : '—'}</td></tr>
     <tr><td>DPI</td><td class="mono">${esc(bMeta.dpi || '—')}</td><td class="mono">${esc(aMeta.dpi || '—')}</td></tr>
-    <tr><td>Sharpness</td><td class="mono">${pm.sharpness != null ? pm.sharpness : '—'}</td><td class="mono">${pm.sharpness != null ? (pm.sharpness >= 42 ? 'Clear' : 'Retake') : '—'}</td></tr>
+    <tr><td>Sharp</td><td class="mono">${pm.sharpness != null ? pm.sharpness : '—'}</td><td class="mono">${pm.sharpness != null ? (pm.sharpness >= 42 ? 'Clear' : 'Retake') : '—'}</td></tr>
   `;
 
   /* Signature thumbnails */
