@@ -25,6 +25,20 @@ Worse, most people panic and upload their passport photos and signatures to rand
 
 *(Watch on YouTube: https://youtu.be/bZBjJkPGL9k)*
 
+### Screenshots
+
+#### 1. Initial Audit — Raw PNG Flagged `NOT READY` (Originals Untouched)
+![FormReady initial notice audit flagging wrong format, size, dimensions, and missing DPI](https://raw.githubusercontent.com/Ayushgupta1715/formready/main/demo/screenshots/01_enroll_not_ready.png)
+
+#### 2. Local Auto-Fix + Pixel-Aligned Before/After Wipe Slider
+![FormReady local auto-fix with interactive Before/After wipe slider and exact metrics](https://raw.githubusercontent.com/Ayushgupta1715/formready/main/demo/screenshots/02_autofix_wipe_slider.png)
+
+#### 3. Quiet `NO_REPLY` Heartbeat → Live **Corrigendum #2** Alert & Line-by-Line Diff
+![FormReady detecting Corrigendum #2, showing NO_REPLY silence, READY to NOT READY transition, and red/green notice diff](https://raw.githubusercontent.com/Ayushgupta1715/formready/main/demo/screenshots/03_corrigendum_alert_diff.png)
+
+#### 4. Honest Guardrail — Refuses to Fake Blurry Photos (US Passport 2×2 in Preset)
+![FormReady honestly refusing a blurry US Passport photo and flagging RETAKE REQUIRED](https://raw.githubusercontent.com/Ayushgupta1715/formready/main/demo/screenshots/04_honest_guardrail_blurry.png)
+
 Key moments shown in the video:
 - Enrolling `ssc-2026` Notice v1 with a wrong-format PNG photo, raw PNG signature, and mock ID PDF → `NOT READY`.
 - Running local auto-fix + approval gate → `READY` (originals stay untouched).
