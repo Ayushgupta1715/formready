@@ -5,7 +5,7 @@ description: "A 100% local, privacy-first OpenClaw agent that reads official not
 tags: openclawchallenge, ai, python, privacy
 ---
 
-*This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) — **All I Want for Clawmas** track.*
+_This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16) — **All I Want for Clawmas** track._
 
 ## What I Built
 
