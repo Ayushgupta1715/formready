@@ -1,0 +1,14 @@
+demo/*.mp4
+demo/screenshots/
+demo/assets/
+demo/live_notice/
+demo/demo_vault/
+demo/web_runtime/
+demo/record_video.py
+demo/add_voiceover.py
+demo/capture_screenshots.py
+vault/
+tests/
+.git/
+__pycache__/
+*.pyc

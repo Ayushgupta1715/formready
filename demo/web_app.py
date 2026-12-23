@@ -16,6 +16,7 @@ import base64
 import difflib
 import json
 import mimetypes
+import os
 import shutil
 import sys
 import time
@@ -40,7 +41,8 @@ from formready.vault import Vault  # noqa: E402
 from formready.watcher import check_form_for_updates  # noqa: E402
 
 NOTICES_DIR = ROOT / "demo" / "notices"
-STATE_DIR = ROOT / "demo" / "web_runtime"
+STATE_DIR = Path(os.environ.get("FORMREADY_STATE_DIR") or (ROOT / "demo" / "web_runtime"))
+ASSETS_DIR = STATE_DIR / "assets"
 LIVE_NOTICE = STATE_DIR / "live_notice.txt"
 WEB_VAULT = Vault(STATE_DIR / "vault")
 
@@ -162,7 +164,7 @@ def reset_demo_state(photo_key: str = "photo_bad", mode: str = "ssc") -> dict[st
     if STATE_DIR.exists():
         shutil.rmtree(STATE_DIR)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    assets = generate_all()
+    assets = generate_all(output_dir=ASSETS_DIR)
 
     if mode == "us-passport":
         notice_src = NOTICES_DIR / "us_passport_notice.txt"
@@ -236,7 +238,14 @@ def reset_demo_state(photo_key: str = "photo_bad", mode: str = "ssc") -> dict[st
     return snapshot()
 
 
+def ensure_initialized() -> None:
+    """Safely seed state on serverless cold starts (e.g., Vercel /tmp reset)."""
+    if "live-demo" not in WEB_VAULT.list_forms() or not LIVE_NOTICE.exists():
+        reset_demo_state("photo_bad", "ssc")
+
+
 def snapshot() -> dict[str, Any]:
+    ensure_initialized()
     rec = WEB_VAULT.get_form("live-demo")
     docs = rec.get("docs", {})
     staged = rec.get("staged_docs", {})
@@ -277,6 +286,7 @@ def snapshot() -> dict[str, Any]:
 
 
 def run_fix() -> dict[str, Any]:
+    ensure_initialized()
     rec = WEB_VAULT.get_form("live-demo")
     notice = NoticeSpec.from_dict(rec["notice_spec"])
     t0 = time.perf_counter()
@@ -321,6 +331,7 @@ def run_fix() -> dict[str, Any]:
 
 
 def run_approve() -> dict[str, Any]:
+    ensure_initialized()
     t0 = time.perf_counter()
     promoted = WEB_VAULT.approve_staged("live-demo")
     rec = WEB_VAULT.get_form("live-demo")
@@ -349,6 +360,7 @@ def run_approve() -> dict[str, Any]:
 
 
 def run_check(trigger_corrigendum: bool) -> dict[str, Any]:
+    ensure_initialized()
     prev_text = LIVE_NOTICE.read_text(encoding="utf-8") if LIVE_NOTICE.exists() else ""
     prev_sha = WEB_VAULT.get_form("live-demo").get("notice_spec", {}).get("source_sha256", "")
 
@@ -400,6 +412,7 @@ def run_check(trigger_corrigendum: bool) -> dict[str, Any]:
 
 
 def handle_custom_photo(raw_bytes: bytes, filename: str) -> dict[str, Any]:
+    ensure_initialized()
     suffix = Path(filename or "upload.jpg").suffix.lower()
     if suffix not in {".jpg", ".jpeg", ".png", ".webp", ".bmp"}:
         suffix = ".jpg"
@@ -1407,7 +1420,7 @@ class FormReadyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlparse(self.path).path
-        if path == "/":
+        if path in {"", "/", "/index", "/api/index"}:
             raw = HTML_PAGE.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
