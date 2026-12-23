@@ -13,5 +13,8 @@ demo/assets/
 demo/live_notice/
 demo/demo_vault/
 demo/web_runtime/
+.vercel/
 .DS_Store
 Thumbs.db
+
+.vercel

@@ -48,6 +48,7 @@ Key moments shown in the video:
 
 ## Code & ClawHub Skill
 
+- **Live Web Demo (Vercel):** `https://formready-theta.vercel.app` *(try the Before/After wipe slider, `NO_REPLY` heartbeat, and Corrigendum #2 simulation directly in your browser — zero install needed!)*
 - **GitHub Repository:** `https://github.com/Ayushgupta1715/formready`
 - **ClawHub Skill:** `skills/formready/SKILL.md` *(ready for ClawHub publishing)*
 - **Interactive Local Workbench:** `python demo/web_app.py` *(opens `http://127.0.0.1:8080` with a Before/After wipe slider, line-by-line notice diff, tool trace, and a 1-click guided walkthrough mirroring OpenClaw's workflow — zero API keys required)*

@@ -6,6 +6,7 @@
 
 Built for **OpenClaw Challenge: Round 2** — Track: **All I Want for Clawmas** (`#openclawchallenge`).
 
+**🌐 Live Interactive Demo:** https://formready-theta.vercel.app  
 **▶️ Watch the Demo Video:** https://youtu.be/bZBjJkPGL9k
 
 ![FormReady Corrigendum #2 detection, Before/After wipe slider, and live line diff](https://raw.githubusercontent.com/Ayushgupta1715/formready/main/demo/screenshots/03_corrigendum_alert_diff.png)

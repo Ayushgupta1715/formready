@@ -26,7 +26,7 @@ from email.policy import default as email_default_policy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -1418,8 +1418,15 @@ class FormReadyHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _route_path(self) -> str:
+        parsed = urlparse(self.path)
+        qs = parse_qs(parsed.query)
+        if "__route" in qs and qs["__route"]:
+            return qs["__route"][0]
+        return parsed.path
+
     def do_GET(self) -> None:
-        path = urlparse(self.path).path
+        path = self._route_path()
         if path in {"", "/", "/index", "/api/index"}:
             raw = HTML_PAGE.encode("utf-8")
             self.send_response(200)
@@ -1431,10 +1438,10 @@ class FormReadyHandler(BaseHTTPRequestHandler):
         if path == "/api/state":
             self._send_json(snapshot())
             return
-        self._send_json({"error": "Not found"}, 404)
+        self._send_json({"error": "Not found", "path": path}, 404)
 
     def do_POST(self) -> None:
-        path = urlparse(self.path).path
+        path = self._route_path()
         if path == "/api/fix":
             self._send_json(run_fix())
             return
@@ -1477,7 +1484,7 @@ class FormReadyHandler(BaseHTTPRequestHandler):
                 return
             self._send_json(handle_custom_photo(file_bytes, filename))
             return
-        self._send_json({"error": "Not found"}, 404)
+        self._send_json({"error": "Not found", "path": path}, 404)
 
     def log_message(self, fmt: str, *args: object) -> None:
         print(f"[FormReady Web] {fmt % args}", flush=True)
